@@ -1,15 +1,1 @@
-{
-  "generated_at": "2026-12-07T13:12:22.294Z",
-  "summary": {
-    "total": 0,
-    "wins": 0,
-    "losses": 0,
-    "voids": 0,
-    "pending": 0,
-    "settled": 0,
-    "accuracy_pct": null
-  },
-  "by_month": {},
-  "by_sport": {},
-  "recent": []
-}
+{"generated_at":"2026-12-07T13:47:40.947582+00:00","summary":{"total":200,"wins":0,"losses":0,"voids":0,"pending":200,"settled":0,"accuracy_pct":null},"by_month":{},"by_sport":{}}
