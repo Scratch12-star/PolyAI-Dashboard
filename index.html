@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827"><title>PolyAI Trader Dashboard</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#131e30;--line:#26354b;--muted:#9aabc1;--text:#edf3fb;--green:#35c98a;--red:#ff6b78;--yellow:#f4c76b;--blue:#75aaff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#172740 0,#0b1220 48%);color:var(--text);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{max-width:1120px;margin:auto;padding:24px 16px 56px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:22px}.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:14px;background:#203755;display:grid;place-items:center;font-size:23px}.eyebrow{color:var(--muted);font-size:12px;letter-spacing:.12em;text-transform:uppercase}.title{font-size:25px;font-weight:750;letter-spacing:-.03em}.pill{border:1px solid #846c36;color:var(--yellow);background:#302817;padding:6px 11px;border-radius:99px;font-size:12px;font-weight:700}
+.note{background:#18273b;border:1px solid #2c4563;border-radius:13px;padding:13px 15px;color:#c8d8ed;margin-bottom:18px}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.panel,.stat{background:linear-gradient(145deg,#162338,#111b2b);border:1px solid var(--line);border-radius:16px}.stat{padding:17px}.stat .label{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}.value{font-size:30px;font-weight:750;margin-top:6px;letter-spacing:-.04em}.green{color:var(--green)}.red{color:var(--red)}.yellow{color:var(--yellow)}.muted{color:var(--muted)}.section{margin-top:22px}.section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}.section h2{font-size:16px;margin:0}.panel{padding:17px}.chart{display:flex;align-items:end;gap:9px;min-height:150px;padding-top:12px}.bar-wrap{flex:1;min-width:0;text-align:center}.bar{height:105px;display:flex;align-items:end;background:#1e2c40;border-radius:7px 7px 2px 2px;overflow:hidden}.bar-fill{width:100%;background:linear-gradient(0deg,#2d8c78,#4bd2a3);min-height:2px}.bar-label{font-size:11px;color:var(--muted);margin-top:7px;white-space:nowrap}.legend{font-size:12px;color:var(--muted);margin-top:10px}
+.rows{display:grid;gap:10px}.sport-row{display:grid;grid-template-columns: minmax(100px,1fr) 2fr 65px;gap:12px;align-items:center;font-size:13px}.track{height:9px;background:#26364c;border-radius:99px;overflow:hidden}.track>span{display:block;height:100%;background:var(--green);border-radius:99px}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:620px}th,td{text-align:left;padding:11px 9px;border-bottom:1px solid var(--line);font-size:13px;vertical-align:top}th{color:var(--muted);font-weight:600}.status{font-size:11px;font-weight:750;letter-spacing:.04em}.status.WON{color:var(--green)}.status.LOST{color:var(--red)}.status.VOID{color:var(--yellow)}.status.PENDING{color:var(--blue)}.empty{padding:25px;text-align:center;color:var(--muted)}footer{color:var(--muted);font-size:12px;text-align:center;margin-top:25px}
+@media(max-width:700px){main{padding:18px 12px 40px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.value{font-size:26px}.stat{padding:14px}.title{font-size:21px}.panel{padding:13px}.sport-row{grid-template-columns:90px 1fr 48px;gap:8px}}
+</style></head>
+<body><main>
+<header class="top"><div class="brand"><div class="logo">🤖</div><div><div class="eyebrow">Sports paper-trading monitor</div><div class="title">PolyAI Trader</div></div></div><div class="pill">PAPER MODE · LIVE TRADING OFF</div></header>
+<div class="note">This dashboard displays simulated paper-trading results from the scanner. It does not place orders or show a live account balance. Accuracy excludes voids and pending records.</div>
+<section class="grid">
+<div class="stat"><div class="label">Wins</div><div class="value green" id="wins">—</div></div>
+<div class="stat"><div class="label">Losses</div><div class="value red" id="losses">—</div></div>
+<div class="stat"><div class="label">Accuracy</div><div class="value" id="accuracy">—</div></div>
+<div class="stat"><div class="label">Pending</div><div class="value yellow" id="pending">—</div></div>
+</section>
+<section class="section"><div class="section-head"><h2>Paper-trading overview</h2><span class="muted" id="settled">— settled</span></div><div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div class="stat"><div class="label">Total snapshots</div><div class="value" id="total">—</div></div><div class="stat"><div class="label">Voids</div><div class="value yellow" id="voids">—</div></div></div></section>
+<section class="section"><div class="section-head"><h2>Monthly combo accuracy</h2></div><div class="panel"><div id="monthly" class="chart"><div class="empty">No settled results yet.</div></div><div class="legend">Win percentage among decided combos (wins + losses); voids excluded.</div></div></section>
+<section class="section"><div class="section-head"><h2>Accuracy by sport</h2></div><div class="panel"><div id="sports" class="rows"><div class="empty">No settled selections yet.</div></div></div></section>
+<section class="section"><div class="section-head"><h2>Recent paper combos</h2><span class="muted" id="updated">Loading…</span></div><div class="panel table-wrap"><table><thead><tr><th>Captured</th><th>Combo</th><th>Selections</th><th>Market probability</th><th>Status</th></tr></thead><tbody id="history"><tr><td colspan="5" class="empty">Loading paper history…</td></tr></tbody></table></div></section>
+<footer>Data refreshes after scanner runs · Market-implied probability is not an independent prediction.</footer>
+</main>
+<script>
+const fmt=(v)=>v==null?"—":Number(v).toFixed(1)+"%";
+const el=(id)=>document.getElementById(id);
+function render(data){
+ const s=data.summary||{};
+ el("wins").textContent=s.wins??0;el("losses").textContent=s.losses??0;el("accuracy").textContent=fmt(s.accuracy_pct);el("pending").textContent=s.pending??0;el("total").textContent=s.total??0;el("voids").textContent=s.voids??0;el("settled").textContent=(s.settled??0)+" settled";
+ const months=Object.entries(data.by_month||{}).slice(-8);const max=Math.max(1,...months.map(([,v])=>v.wins+v.losses));
+ el("monthly").innerHTML=months.length?months.map(([m,v])=>{const n=v.wins+v.losses;const pct=n?v.wins/n*100:0;return '<div class="bar-wrap"><div class="bar" title="'+v.wins+' wins / '+v.losses+' losses"><div class="bar-fill" style="height:'+(pct*1.05)+'px"></div></div><div style="font-size:11px">'+(n?Math.round(pct)+'%':'—')+'</div><div class="bar-label">'+m+'</div></div>'}).join(""):'<div class="empty">No settled results yet.</div>';
+ const sports=Object.entries(data.by_sport||{}).sort((a,b)=>(b[1].decided||0)-(a[1].decided||0));
+ el("sports").innerHTML=sports.length?sports.map(([name,v])=>'<div class="sport-row"><span>'+escapeHtml(name)+'</span><div class="track"><span style="width:'+(v.accuracy_pct??0)+'%"></span></div><b>'+fmt(v.accuracy_pct)+'</b></div>').join(""):'<div class="empty">No settled selections yet.</div>';
+ const rows=data.recent||[];
+ el("history").innerHTML=rows.length?rows.slice(0,60).map(r=>{const count=Array.isArray(r.legs)?r.legs.length:(r.selections??"—");const label=(r.legs||[]).map(x=>x.sport+": "+x.question+" — "+x.outcome).join("\n");const date=r.timestamp?new Date(r.timestamp).toLocaleString():"—";return '<tr><td>'+date+'</td><td title="'+escapeHtml(label)+'">#'+(r.combo_number??"—")+'</td><td>'+count+'</td><td>'+fmt(r.probability==null?null:Number(r.probability)*100)+'</td><td><span class="status '+r.status+'">'+r.status+'</span></td></tr>'}).join(""):'<tr><td colspan="5" class="empty">No paper history has been recorded yet.</td></tr>';
+ el("updated").textContent="Updated "+new Date(data.generated_at).toLocaleString();
+}
+function escapeHtml(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+fetch("./data.json?"+Date.now()).then(r=>{if(!r.ok)throw Error("Dashboard data is not published yet");return r.json()}).then(render).catch(e=>{el("updated").textContent=e.message;el("history").innerHTML='<tr><td colspan="5" class="empty">Waiting for the first successful dashboard data build.</td></tr>';});
+</script></body></html>
