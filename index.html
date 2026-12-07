@@ -23,7 +23,7 @@ main{max-width:1120px;margin:auto;padding:24px 16px 56px}.top{display:flex;justi
 <section class="section"><div class="section-head"><h2>Paper-trading overview</h2><span class="muted" id="settled">— settled</span></div><div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div class="stat"><div class="label">Total snapshots</div><div class="value" id="total">—</div></div><div class="stat"><div class="label">Voids</div><div class="value yellow" id="voids">—</div></div></div></section>
 <section class="section"><div class="section-head"><h2>Monthly combo accuracy</h2></div><div class="panel"><div id="monthly" class="chart"><div class="empty">No settled results yet.</div></div><div class="legend">Win percentage among decided combos (wins + losses); voids excluded.</div></div></section>
 <section class="section"><div class="section-head"><h2>Accuracy by sport</h2></div><div class="panel"><div id="sports" class="rows"><div class="empty">No settled selections yet.</div></div></div></section>
-<section class="section"><div class="section-head"><h2>Recent paper combos</h2><span class="muted" id="updated">Loading…</span></div><div class="panel table-wrap"><table><thead><tr><th>Captured</th><th>Combo</th><th>Selections</th><th>Market probability</th><th>Status</th></tr></thead><tbody id="history"><tr><td colspan="5" class="empty">Loading paper history…</td></tr></tbody></table></div></section>
+<section class="section"><div class="section-head"><h2>Strategy privacy</h2></div><div class="note">Individual combo selections are intentionally kept private. This public dashboard shows aggregate paper-trading performance only.</div></section>
 <footer>Data refreshes after scanner runs · Market-implied probability is not an independent prediction.</footer>
 </main>
 <script>
@@ -36,8 +36,6 @@ function render(data){
  el("monthly").innerHTML=months.length?months.map(([m,v])=>{const n=v.wins+v.losses;const pct=n?v.wins/n*100:0;return '<div class="bar-wrap"><div class="bar" title="'+v.wins+' wins / '+v.losses+' losses"><div class="bar-fill" style="height:'+(pct*1.05)+'px"></div></div><div style="font-size:11px">'+(n?Math.round(pct)+'%':'—')+'</div><div class="bar-label">'+m+'</div></div>'}).join(""):'<div class="empty">No settled results yet.</div>';
  const sports=Object.entries(data.by_sport||{}).sort((a,b)=>(b[1].decided||0)-(a[1].decided||0));
  el("sports").innerHTML=sports.length?sports.map(([name,v])=>'<div class="sport-row"><span>'+escapeHtml(name)+'</span><div class="track"><span style="width:'+(v.accuracy_pct??0)+'%"></span></div><b>'+fmt(v.accuracy_pct)+'</b></div>').join(""):'<div class="empty">No settled selections yet.</div>';
- const rows=data.recent||[];
- el("history").innerHTML=rows.length?rows.slice(0,60).map(r=>{const count=Array.isArray(r.legs)?r.legs.length:(r.selections??"—");const label=(r.legs||[]).map(x=>x.sport+": "+x.question+" — "+x.outcome).join("\n");const date=r.timestamp?new Date(r.timestamp).toLocaleString():"—";return '<tr><td>'+date+'</td><td title="'+escapeHtml(label)+'">#'+(r.combo_number??"—")+'</td><td>'+count+'</td><td>'+fmt(r.probability==null?null:Number(r.probability)*100)+'</td><td><span class="status '+r.status+'">'+r.status+'</span></td></tr>'}).join(""):'<tr><td colspan="5" class="empty">No paper history has been recorded yet.</td></tr>';
  el("updated").textContent="Updated "+new Date(data.generated_at).toLocaleString();
 }
 function escapeHtml(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
